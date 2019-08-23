@@ -1,0 +1,9 @@
+==========
+Background
+==========
+
+This project is a USB dongle/adapter for a GameCube controller. The official adapters are for 4 controllers. We aim to provide a 1:1 dongle allowing the connection and power of a single controller with a single USB port. We aim to provide two versions |---| one USB-A and another USB-C.
+
+.. |--| unicode:: U+2013   .. en dash
+.. |---| unicode:: U+2014  .. em dash, trimming surrounding whitespace
+   :trim:
