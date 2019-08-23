@@ -1,0 +1,54 @@
+========
+Overview
+========
+Communication is basically a polling operation. The console routinely asks the controller for status updates and upon complete reception of the correct sequence, the controller immediately responds with the value of all of its buttons and analog devices.
+
+=======
+Request
+=======
+The console starts a request with a 24-bit message:
+::
+    0100 0000 0000 0011 0000 000x
+The final bit of the message indicates to the controller whether its rumble should be off (``0``) or on (``1``).
+
+========
+Response
+========
+Upon complete reception of the status request, the controller immediately responds with a 64-bit message containing the state of all buttons and analog device values.
+
++--------+---+---+---+-------+----------+------------+-------------+------------+
+|        | 0 | 1 | 2 | 3     | 4        | 5          | 6           | 7          |
++--------+---+---+---+-------+----------+------------+-------------+------------+
+| Byte 0 | 0 | 0 | 0 | Start | Y        | X          | B           | A          |
++--------+---+---+---+-------+----------+------------+-------------+------------+
+| Byte 1 | 1 | L | R | Z     | D-Pad Up | D-Pad Down | D-Pad Right | D-Pad Left |
++--------+---+---+---+-------+----------+------------+-------------+------------+
+| Byte 2 | Control Stick X                                                      |
++--------+----------------------------------------------------------------------+
+| Byte 3 | Control Stick Y                                                      |
++--------+----------------------------------------------------------------------+
+| Byte 4 | C-Stick X                                                            |
++--------+----------------------------------------------------------------------+
+| Byte 5 | C-Stick Y                                                            |
++--------+----------------------------------------------------------------------+
+| Byte 6 | Left Trigger                                                         |
++--------+----------------------------------------------------------------------+
+| Byte 7 | Right Trigger                                                        |
++--------+----------------------------------------------------------------------+
+
+===========
+Data format
+===========
+All communication in either direction is terminated by a single ``1`` bit. For example, the 24 bit status request (``0100 0000 0000 0011 0000 0000``) becomes ``0100 0000 0000 0011 0000 0000 1``.
+
+=============
+Timing/Signal
+=============
+Signal is default high. This means if nothing is being sent by either the console or the controller, the signal is logic high.
+
+Each bit is 4 μs in duration.
+
+* ``0`` - 3 μs low, followed by 1 μs high
+* ``1`` - 1 μs low, followed by 3 μs high
+
+In effect, this means that we can act as if the signal period is 1 μs (1 MHz) and each 4 μs bit is actually four 1 μs bits.
