@@ -44,7 +44,7 @@ All communication in either direction is terminated by a single ``1`` bit. For e
 =============
 Timing/Signal
 =============
-Signal is default high. This means if nothing is being sent by either the console or the controller, the signal is logic high.
+Signal is default high/pulled up. This means if nothing is being sent by either the console or the controller, the signal is logic high.
 
 Each bit is 4 μs in duration.
 
