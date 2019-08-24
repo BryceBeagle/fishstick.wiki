@@ -52,3 +52,8 @@ Each bit is 4 μs in duration.
 * ``1`` - 1 μs low, followed by 3 μs high
 
 In effect, this means that we can act as if the signal period is 1 μs (1 MHz) and each 4 μs bit is actually four 1 μs bits.
+
+* ``0`` @ 250 kHz |-->| ``0`` ``0`` ``0`` ``1`` @ 1 MHz
+* ``1`` @ 250 kHz |-->| ``0`` ``1`` ``1`` ``1`` @ 1 MHz
+
+.. |-->| unicode:: U+2192   .. right arrow
